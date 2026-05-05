@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>無料プロンプトサイト9選｜在宅AIワーク活用ガイド</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #ffffff;
+    --bg: #f5f7fa;
+    --gray-light: #eef1f6;
+    --gray: #d1d8e3;
+    --navy: #1a2a4a;
+    --navy-light: #2d3f6b;
+    --sky: #4ab8e8;
+    --sky-light: #d6f0fb;
+    --sky-mid: #a0d9f5;
+    --accent: #0099cc;
+    --shadow: 0 4px 24px rgba(26,42,74,0.08);
+    --shadow-hover: 0 8px 40px rgba(74,184,232,0.18);
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--navy);
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, #ffffff 0%, #e8f6fd 50%, #f0f8ff 100%);
+    padding: 70px 20px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(74,184,232,0.12), transparent 70%);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(74,184,232,0.08), transparent 70%);
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--sky-light);
+    color: var(--accent);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    padding: 6px 18px;
+    border-radius: 999px;
+    border: 1.5px solid var(--sky-mid);
+    margin-bottom: 22px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.7rem, 5vw, 2.8rem);
+    font-weight: 900;
+    line-height: 1.35;
+    color: var(--navy);
+    margin-bottom: 20px;
+    animation: fadeDown 0.7s ease 0.1s both;
+  }
+
+  .hero h1 span {
+    color: var(--sky);
+    position: relative;
+  }
+
+  .hero h1 span::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--sky), transparent);
+    border-radius: 2px;
+  }
+
+  .hero-lead {
+    font-size: 1.05rem;
+    color: #4a5a7a;
+    max-width: 560px;
+    margin: 0 auto 28px;
+    animation: fadeDown 0.7s ease 0.2s both;
+  }
+
+  .hero-pain {
+    background: var(--white);
+    border: 1.5px solid var(--gray);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    max-width: 500px;
+    margin: 0 auto 32px;
+    text-align: left;
+    box-shadow: var(--shadow);
+    animation: fadeDown 0.7s ease 0.3s both;
+  }
+
+  .hero-pain p {
+    font-size: 1rem;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .hero-pain p:last-child { margin-bottom: 0; }
+
+  .hero-pain .em {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* ===== SECTION ===== */
+  section {
+    padding: 60px 20px;
+  }
+
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--sky);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .section-title {
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .section-sub {
+    color: #5a6a8a;
+    font-size: 0.95rem;
+    margin-bottom: 40px;
+  }
+
+  /* ===== BENEFITS ===== */
+  .benefits-section {
+    background: var(--white);
+  }
+
+  .benefit-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+
+  .benefit-card {
+    background: linear-gradient(135deg, var(--sky-light), #ffffff);
+    border: 1.5px solid var(--sky-mid);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .benefit-icon {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .benefit-card h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .benefit-card p {
+    font-size: 0.84rem;
+    color: #5a6a8a;
+  }
+
+  /* ===== SITES ===== */
+  .sites-section {
+    background: var(--bg);
+  }
+
+  .site-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 26px 28px;
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 20px;
+    align-items: start;
+    transition: box-shadow 0.25s, transform 0.25s;
+    border: 1.5px solid transparent;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .site-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(180deg, var(--sky), var(--sky-mid));
+    border-radius: 4px 0 0 4px;
+  }
+
+  .site-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-3px);
+    border-color: var(--sky-mid);
+  }
+
+  .site-num {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--sky), var(--accent));
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .site-body {}
+
+  .site-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .site-name {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--navy);
+    font-family: 'Outfit', sans-serif;
+  }
+
+  .site-tag {
+    background: var(--sky-light);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--sky-mid);
+  }
+
+  .site-target {
+    background: #fff3e0;
+    color: #e67e22;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 12px;
+    border-radius: 999px;
+    border: 1px solid #fcd9a0;
+  }
+
+  .site-desc {
+    font-size: 0.9rem;
+    color: #4a5a7a;
+    line-height: 1.75;
+    margin-bottom: 12px;
+  }
+
+  .site-url {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: var(--accent);
+    text-decoration: none;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+    background: var(--sky-light);
+    padding: 5px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--sky-mid);
+    transition: background 0.2s;
+  }
+
+  .site-url:hover {
+    background: var(--sky-mid);
+    color: var(--navy);
+  }
+
+  .site-url::before { content: '🔗'; font-size: 0.9rem; }
+
+  /* ===== USE CASES ===== */
+  .cases-section {
+    background: var(--white);
+  }
+
+  .case-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+
+  .case-card {
+    background: var(--bg);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    border: 1.5px solid var(--gray);
+    position: relative;
+  }
+
+  .case-number {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--sky-mid);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .case-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .case-card p {
+    font-size: 0.87rem;
+    color: #5a6a8a;
+    line-height: 1.7;
+  }
+
+  .case-arrow {
+    color: var(--sky);
+    font-weight: 700;
+    margin-right: 4px;
+  }
+
+  /* ===== CLOSING ===== */
+  .closing-section {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    text-align: center;
+    color: white;
+  }
+
+  .closing-section .section-label { color: var(--sky-mid); }
+
+  .closing-section .section-title {
+    color: white;
+    margin-bottom: 16px;
+  }
+
+  .closing-section p {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.97rem;
+    max-width: 520px;
+    margin: 0 auto 32px;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--sky), var(--accent));
+    color: white;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 16px 42px;
+    border-radius: 999px;
+    text-decoration: none;
+    box-shadow: 0 6px 24px rgba(74,184,232,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: 0.03em;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 36px rgba(74,184,232,0.5);
+  }
+
+  /* ===== DIVIDER ===== */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gray), transparent);
+    margin: 0;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    font-size: 0.8rem;
+    padding: 24px 20px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 560px) {
+    .site-card { grid-template-columns: 1fr; gap: 12px; }
+    .site-num { width: 34px; height: 34px; font-size: 0.9rem; }
+    section { padding: 48px 16px; }
+    .hero { padding: 54px 16px 48px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="badge">✨ 無料で使える AI活用ガイド 2026</div>
+    <h1>AIを使って収入を得たい。<br>でも<span>「何を入力すればいい？」</span></h1>
+    <p class="hero-lead">
+      実はほとんどの人が <strong>プロンプトの作り方</strong> でつまずいています。<br>
+      でも、安心してください。
+    </p>
+    <div class="hero-pain">
+      <p>この特典では👇</p>
+      <p>👉 <span class="em">無料で使えるプロンプトサイト9選</span></p>
+      <p>👉 その使い方</p>
+      <p>👉 在宅AIワークへの活用方法</p>
+      <br>
+      <p>をまとめました。</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BENEFITS -->
+<section class="benefits-section">
+  <div class="container">
+    <span class="section-label">Benefits</span>
+    <h2 class="section-title">これを使えば、こう変わる</h2>
+    <p class="section-sub">プロンプトを味方につけると、AIの使い方が根本から変わります。</p>
+    <div class="benefit-list">
+      <div class="benefit-card">
+        <div class="benefit-icon">⚡</div>
+        <div>
+          <h3>AI作業が爆速になる</h3>
+          <p>迷わず指示できるから、作業時間が劇的に短縮。</p>
+        </div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🚀</div>
+        <div>
+          <h3>未経験でも仕事レベルへ</h3>
+          <p>質の高いプロンプトを使えば、出力クオリティが別次元に。</p>
+        </div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">💰</div>
+        <div>
+          <h3>副業スタートがラクになる</h3>
+          <p>テンプレートを活用して、収益化への距離を一気に縮める。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SITES -->
+<section class="sites-section">
+  <div class="container">
+    <span class="section-label">Free Prompt Sites</span>
+    <h2 class="section-title">無料で使える プロンプトサイト 9選</h2>
+    <p class="section-sub">目的に合ったサイトを選ぶことが、上達の最短ルートです。</p>
+
+    <!-- 1 -->
+    <div class="site-card">
+      <div class="site-num">1</div>
+      <div class="site-body">
+        <div class="site-header">
+          <span class="site-name">PromptHero</span>
+          <span class="site-tag">🖼 画像AI特化</span>
+          <span class="site-target">画像を作りたい人向け</span>
+        </div>
+        <p class="site-desc">
+          画像生成AI専門のプロンプト共有サイト。Midjourney・DALL-Eなど主要AIに対応し、作例画像とセットで掲載されているため「どんな指示でどんな画像になるか」が一目でわかります。画像販売を目指す方の入口に最適です。
+        </p>
+        <a class="site-url" href="https://prompthero.com" target="_blank">prompthero.com</a>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="site-card">
+      <div class="site-num">2</div>
+      <div class="site-body">
+        <div class="site-header">
+          <span class="site-name">SnackPrompt</span>
+          <span class="site-tag">📈 トレンド把握</span>
+          <span class="site-target">流行を追いたい人向け</span>
+        </div>
+        <p class="site-desc">
+          人気プロンプトをリアルタイムでランキング表示するサービス。ChatGPT・Claudeなど複数AIに対応し、今どんな使い方が注目されているかをすぐに把握できます。SNSネタ探しにも活躍します。
+        </p>
+        <a class="site-url" href="https://snackprompt.com" target="_blank">snackprompt.com</a>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="site-card">
+      <div class="site-num">3</div>
+      <div class="site-body">
+        <div class="site-header">
+          <span class="site-name">FlowGPT</span>
+          <span class="site-tag">🔍 構造学習</span>
+          <span class="site-target">仕組みを理解したい人向け</span>
+        </div>
+        <p class="site-desc">
+          プロンプトの構造や意図まで学べるプラットフォーム。ユーザーが解説・コツをコメントで共有しており、「なぜ機能するのか」を深く理解できます。自分でプロンプトを作れるようになりたい方に最適です。
+        </p>
+        <a class="site-url" href="https://flowgpt.com" target="_blank">flowgpt.com</a>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="site-card">
+      <div class="site-num">4</div>
+      <div class="site-body">
+        <div class="site-header">
+          <span class="site-name">PromptBase</span>
+          <span class="site-tag">💎 高品質サンプル</span>
+          <span class="site-target">レベルを上げたい人向け</span>
+        </div>
+        <p class="site-desc">
+          プロが作成・販売するプロンプトマーケット。無料サンプルも公開されており、プロ水準の設計を参考にできます。安定した高品質な出力を目指す方や、プロンプト販売ビジネスに興味がある方にも最適です。
+        </p>
+        <a class="site-url" href="https://promptbase.com" target="_blank">promptbase.com</a>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="site-card">
+      <div class="site-num">5</div>
+      <div class="site-body">
+        <div class="site-header">
+          <span class="site-name">プロンプトパーク</span>
+          <span class="site-tag">🇯🇵 日本語豊富</span>
+          <span class="site-target">初心者向け</span>
+        </div>
+        <p class="site-desc">
+          日本語プロンプトを豊富に掲載した国内サービス。英語不要でコピー＆ペーストするだけでAIを活用できます。ブログ・SNS・メールなど実務直結カテゴリが充実しており、初心者に特におすすめです。
+        </p>
+        <a class="site-url" href="https://prompt-park.com" target="_blank">prompt-park.com</a>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="site-card">
+      <div class="site-num">6</div>
+      <div class="site-body">
+        <div class="site-header">
+          <span class="site-name">プロンプティア</span>
+          <span class="site-tag">🌱 超かんたん</span>
+          <span class="site-target">入門者向け</span>
+        </div>
+        <p class="site-desc">
+          AIを初めて使う方向けのシンプル設計の国産サービス。難しい用語や複雑な設定は不要で、用意されたプロンプトをそのまま利用できます。「AIが難しそう」という不安を取り除いてくれる入門サイトです。
+        </p>
+        <a class="site-url" href="https://promptear.com" target="_blank">promptear.com</a>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="site-card">
+      <div class="site-num">7</div>
+      <div class="site-body">
+        <div class="site-header">
+          <span class="site-name">Awesome Prompts</span>
+          <span class="site-tag">💼 職業別</span>
+          <span class="site-target">すぐ使いたい人向け</span>
+        </div>
+        <p class="site-desc">
+          ライター・エンジニア・マーケターなど職業別に整理されたGitHub公開のプロンプト集。世界中のユーザーが貢献するオープンソースで、自分の仕事に使えるプロンプトをすぐに見つけられます。
+        </p>
+        <a class="site-url" href="https://github.com/f/awesome-chatgpt-prompts" target="_blank">github.com/f/awesome-chatgpt-prompts</a>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="site-card">
+      <div class="site-num">8</div>
+      <div class="site-body">
+        <div class="site-header">
+          <span class="site-name">PromptPerfect</span>
+          <span class="site-tag">🤖 自動改善</span>
+          <span class="site-target">文章が苦手な人向け</span>
+        </div>
+        <p class="site-desc">
+          入力したプロンプトをAIが自動で最適化してくれるツール。「うまく書けない」「精度が低い」という悩みを解消し、ChatGPT・Midjourneyなど複数AI対応。書くのが苦手でも高品質な出力が安定して得られます。
+        </p>
+        <a class="site-url" href="https://promptperfect.jina.ai" target="_blank">promptperfect.jina.ai</a>
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="site-card">
+      <div class="site-num">9</div>
+      <div class="site-body">
+        <div class="site-header">
+          <span class="site-name">AIPRM</span>
+          <span class="site-tag">⚡ ワンクリック</span>
+          <span class="site-target">効率重視の人向け</span>
+        </div>
+        <p class="site-desc">
+          ChatGPTのブラウザ拡張機能で、数千種類のテンプレートをワンクリックで呼び出せるツール。SEO・マーケティング・翻訳など幅広く対応し、毎回の入力手間を省いて作業効率を大幅に上げられます。
+        </p>
+        <a class="site-url" href="https://www.aiprm.com" target="_blank">aiprm.com</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- USE CASES -->
+<section class="cases-section">
+  <div class="container">
+    <span class="section-label">Use Cases</span>
+    <h2 class="section-title">在宅AIワーク 活用例</h2>
+    <p class="section-sub">プロンプトを使えば、こんな働き方がすぐに始められます。</p>
+    <div class="case-grid">
+      <div class="case-card">
+        <div class="case-number">01</div>
+        <h3>ブログ作成</h3>
+        <p><span class="case-arrow">→</span>プロンプトを使って記事構成を自動生成。見出し・本文・まとめまでAIが下書きしてくれるから、執筆時間を大幅に短縮できます。</p>
+      </div>
+      <div class="case-card">
+        <div class="case-number">02</div>
+        <h3>SNS運用</h3>
+        <p><span class="case-arrow">→</span>投稿ネタ・キャプションを量産。毎日のSNS更新に悩む時間をゼロにして、エンゲージメントを高める投稿を安定生産できます。</p>
+      </div>
+      <div class="case-card">
+        <div class="case-number">03</div>
+        <h3>画像販売</h3>
+        <p><span class="case-arrow">→</span>PromptHeroで画像生成プロンプトを学び、生成した画像をストックサイトやSNSで販売。スキル不要で始められる副業です。</p>
+      </div>
+      <div class="case-card">
+        <div class="case-number">04</div>
+        <h3>コンテンツ販売</h3>
+        <p><span class="case-arrow">→</span>便利なプロンプトをまとめた「プロンプト集」を商品化。一度作れば繰り返し販売できるデジタルコンテンツとして収益を生みます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CLOSING -->
+<section class="closing-section">
+  <div class="container">
+    <span class="section-label">Message</span>
+    <h2 class="section-title">AIで差がつくのは「知識」ではなく<br>「使い方」です。</h2>
+    <p>この特典を活用して、最短で一歩先へ進んでください。<br>ツールはすべて無料。あとは使うだけです。</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 在宅AIワーク活用ガイド. All rights reserved.</p>
+</footer>
+
+<script>
+  // Scroll fade-in
+  const cards = document.querySelectorAll('.site-card, .benefit-card, .case-card');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  cards.forEach((card, i) => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    card.style.transition = `opacity 0.5s ease ${i * 0.05}s, transform 0.5s ease ${i * 0.05}s, box-shadow 0.25s, border-color 0.25s`;
+    observer.observe(card);
+  });
+</script>
+</body>
+</html>
